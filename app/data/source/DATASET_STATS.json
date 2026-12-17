@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "currency": "EGP",
+  "pricing_rows": 500,
+  "base_benchmark_services": 100,
+  "scenarios_per_base_service": 5,
+  "synthetic_utterances": 2000,
+  "categories": 10,
+  "published_range_rows": 165,
+  "estimated_benchmark_rows": 335,
+  "warning": "500 rows are not 500 independent market observations. Validate with real provider quotes before production."
+}

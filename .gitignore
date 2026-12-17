@@ -1,0 +1,43 @@
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Build files
+dist/
+build/
+*.egg-info/
+
+# Archives
+*.zip
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local conversation database only
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+  

@@ -1,0 +1,8 @@
+# Versions below are the ones the test-suite was run against (Python 3.12).
+fastapi==0.165.2
+uvicorn[standard]==0.56.0
+httpx==0.29.0
+python-dotenv==1.2.4
+pydantic==2.14.4
+pydantic-settings==2.16.4
+google-genai==3.7.0
