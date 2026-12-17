@@ -573,21 +573,34 @@ The catalog's category names are matched against the backend category names; cat
 Activate the virtual environment and run:
 
 ```powershell
-pytest -q
+python -m pytest -q -o addopts=""
 ```
 
-**Result at handoff (mocks only: fake Gemini, fake Backend):**
+**Latest local automated test result:**
 
 ```text
-311 passed, 0 failed, 0 skipped
+331 passed in 9.11s
 ```
 
-No real Gemini / Main Backend / Flutter test has been executed. To check the real ones with real credentials:
+These results represent **local Python automated tests** executed in the development environment. They validate the tested Python service behavior using the test suite's mocks/fakes and test fixtures, including simulated external dependencies where applicable.
+
+**Important testing boundary:**
+
+- The 331 passing tests do not mean that the service has completed a real integration test with Gemini.
+- They do not verify live communication with the Main Backend Categories API.
+- They do not verify Flutter or the complete Flutter → Main Backend → Python flow.
+- They do not prove that Socket.IO events, customer confirmation, or real request creation work end to end.
+
+The following real integration checks are still required when valid credentials and a reachable backend are available:
 
 ```powershell
-python scripts/check_integrations.py --categories   # real Categories API + name matching with the catalog
-python scripts/check_integrations.py --gemini       # real model id + parsable extraction
+python scripts/check_integrations.py --categories
+python scripts/check_integrations.py --gemini
 ```
+
+The Categories API check is intended to verify the real Categories API connection and category-name matching. The Gemini check is intended to verify the configured model and parsable extraction response.
+
+Run these checks separately from the local automated test suite. A passing local test suite must not be reported as proof of live external integration.
 
 ---
 
